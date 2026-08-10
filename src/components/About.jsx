@@ -51,61 +51,57 @@ export default function About() {
           </h3>
           <ul className="space-y-4 text-sm">
             {/* location */}
-            <li className="flex flex-col sm:flex-row justify-between gap-2">
+            <li className="flex flex-col sm:flex-row gap-2">
               <span className="text-slate-800 dark:text-slate-300 font-medium">
                 Location:
               </span>
               <span
-                className="font-medium text-black dark:text-white break-all"
-                data-location="Phnom Penh, Cambodia"
+                className="font-medium text-black dark:text-white"
               >
                 Phnom Penh, Cambodia
               </span>
             </li>
 
             {/* Phone Number */}
-            <li className="flex flex-col sm:flex-row justify-between gap-2">
+            <li className="flex flex-col sm:flex-row  gap-2">
               <span className="text-slate-800 dark:text-slate-300 font-medium">
                 Phone:
               </span>
               <span
                 className="font-medium text-black dark:text-white"
-                data-phone="123-456-7890"
               >
                 010 484 816
               </span>
             </li>
             {/* email */}
-            <li className="flex flex-col sm:flex-row justify-between gap-2">
+            <li className="flex flex-col sm:flex-row  gap-2">
               <span className="text-slate-800 dark:text-slate-300 font-medium">Email:</span>
               <span
                 className="font-medium text-black dark:text-white break-all"
-                data-email="lyrothanak2005@gmail.com"
               >
                 lyrothanakkhuy9@gmail.com
               </span>
             </li>
             {/* Experience */}
-            <li className="flex flex-col sm:flex-row justify-between gap-2">
+            <li className="flex flex-col sm:flex-row gap-2">
               <span className="text-slate-800 dark:text-slate-300 font-medium">
                 Experience:
               </span>
               <span
                 className="font-medium text-black dark:text-white"
-                data-experience="NULL"
               >
-                NULL
+                {/* NULL */}
               </span>
             </li>
           </ul>
           <div className="flex items-center gap-4 sm:gap-6 mt-6 text-xl text-slate-800 dark:text-slate-300">
-            <a href="https://github.com/Lyrothanak9" className="hover:text-primary transition-colors">
+            <a href="https://github.com/Lyrothanak9" target="_blank">
               <FaGithub />
             </a>
-            <a href="https://www.linkedin.com/in/ly-rothanak-501271325/" className="hover:text-primary transition-colors">
+            <a href="https://www.linkedin.com/in/ly-rothanak-501271325/" target="_blank">
               <FaLinkedinIn />
             </a>
-            <a href="https://gitlab.com/Lyrothanak9" className="hover:text-primary transition-colors">
+            <a href="https://gitlab.com/Lyrothanak9" target="_blank">
               <SiGitlab />
             </a>
           </div>
