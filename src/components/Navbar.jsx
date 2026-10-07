@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { HiCommandLine, HiMenu, HiX } from "react-icons/hi2";
+import { HiBars3, HiCommandLine, HiXMark } from "react-icons/hi2";
 import { MdDarkMode } from "react-icons/md";
 import { MdOutlineLightMode } from "react-icons/md";
 
@@ -93,7 +93,7 @@ export default function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg border border-slate-300 dark:border-slate-600 text-[#00174B] dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition duration-300"
           >
-            {menuOpen ? <HiX className="w-6 h-6" /> : <HiMenu className="w-6 h-6" />}
+            {menuOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
           </button>
         </div>
       </div>
