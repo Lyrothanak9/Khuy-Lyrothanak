@@ -1,15 +1,15 @@
-import ProjectsCard from "./ProjectsCard"
+import ProjectsCard from "./ProjectsCard";
+import SectionHeader from "./SectionHeader";
 
 export default function Projects() {
-    return(
-        <section className="mb-24 scroll-mt-24 px-4 sm:px-0" id="projects">
-                <div className="flex items-center gap-4 mb-8">
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#00174B] dark:text-white whitespace-nowrap">
-                    Featured Projects
-                </h2>
-                <div className="h-1 flex-1 grow bg-[#00174B] dark:bg-white"></div>
-                </div>
-                <ProjectsCard />
-        </section>
-    )
+  return (
+    <section id="projects" className="mb-20 scroll-mt-28 sm:mb-28">
+      <SectionHeader
+        badge="Selected Work"
+        title="Featured Projects"
+        subtitle="Mobile and web applications built with modern frameworks and real-time APIs."
+      />
+      <ProjectsCard />
+    </section>
+  );
 }

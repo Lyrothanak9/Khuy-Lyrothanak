@@ -1,154 +1,225 @@
 import { useState } from "react";
+import {
+  HiOutlineCheckCircle,
+  HiOutlineEnvelope,
+  HiOutlineMapPin,
+  HiOutlinePaperAirplane,
+  HiOutlinePhone,
+} from "react-icons/hi2";
+import GlassCard from "./GlassCard";
+import SectionHeader from "./SectionHeader";
 
 export default function Contact() {
-  const [focused, setFocused] = useState(null);
   const [sent, setSent] = useState(false);
-  const [values, setValues] = useState({ name: "", email: "", subject: "", message: "" });
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (values.name && values.email) {
+    if (values.name.trim() && values.email.trim()) {
       setSent(true);
-      setTimeout(() => setSent(false), 3000);
+      setValues({ name: "", email: "", subject: "", message: "" });
+      setTimeout(() => setSent(false), 3500);
     }
   };
 
+  const inputClasses =
+    "liquid-well w-full rounded-2xl px-4 py-3 text-sm text-white placeholder-white/45 outline-none focus:border-amber-200/70 focus:ring-2 focus:ring-amber-200/20";
+
   return (
-    <section className="scroll-m-24 px-4 sm:px-0" id="contact">
-      {/* Section Header */}
-      <div className="flex items-center gap-4 mb-8">
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#00174B] dark:text-white whitespace-nowrap">
-          Get In Touch
-        </h2>
-        <div className="h-1 flex-1 grow bg-[#00174B] dark:bg-white"></div>
-      </div>
+    <section id="contact" className="mb-12 scroll-mt-28 sm:mb-16">
+      <SectionHeader
+        badge="Contact"
+        title="Get In Touch"
+        subtitle="Have a project in mind or looking for a dedicated developer? Let's connect."
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
-        {/* Left: Info */}
-        <div>
-          <h3 className="text-xl sm:text-2xl text-[#00174B] dark:text-white font-bold mb-4">
-            Let's discuss your project
-          </h3>
-          <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed text-sm sm:text-base">
-            I'm currently looking for new opportunities. Whether you have a
-            question or just want to say hi, I'll try my best to get back to
-            you!
-          </p>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        {/* Left Info Glass Panel */}
+        <GlassCard className="rounded-[28px] p-6 sm:p-8 lg:col-span-5">
+          <div className="flex h-full flex-col justify-between gap-8">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold text-emerald-200 ring-1 ring-emerald-300/30">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                Open for New Opportunities
+              </span>
 
-        </div>
+              <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Let&apos;s discuss your project
+              </h3>
 
-        {/* Right: Form */}
-        <div className="bg-slate-100 dark:bg-slate-800/60 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-primary/10 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            {/* Name + Email row */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
+                I&apos;m currently looking for new opportunities. Whether you
+                have a question or just want to say hi, I&apos;ll try my best to
+                get back to you!
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <a
+                href="mailto:lyrothanakkhuy9@gmail.com"
+                className="liquid-well flex items-center gap-3.5 rounded-2xl p-3.5 text-sm"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/12 text-amber-200 ring-1 ring-white/20">
+                  <HiOutlineEnvelope className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/55">
+                    Email Me
+                  </p>
+                  <p className="truncate font-semibold text-white">
+                    lyrothanakkhuy9@gmail.com
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href="tel:+85510484816"
+                className="liquid-well flex items-center gap-3.5 rounded-2xl p-3.5 text-sm"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/12 text-amber-200 ring-1 ring-white/20">
+                  <HiOutlinePhone className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/55">
+                    Call / Telegram
+                  </p>
+                  <p className="font-semibold text-white">010 484 816</p>
+                </div>
+              </a>
+
+              <div className="liquid-well flex items-center gap-3.5 rounded-2xl p-3.5 text-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/12 text-amber-200 ring-1 ring-white/20">
+                  <HiOutlineMapPin className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/55">
+                    Based In
+                  </p>
+                  <p className="font-semibold text-white">
+                    Phnom Penh, Cambodia
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </GlassCard>
+
+        {/* Right Form Glass Panel */}
+        <GlassCard className="rounded-[28px] p-6 sm:p-8 lg:col-span-7">
+          <form className="space-y-4 sm:space-y-5" onSubmit={handleSubmit}>
+            {/* Name + Email Row */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-xs font-semibold uppercase tracking-wider text-white/75"
+                >
                   Name
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
+                  required
                   placeholder="John Doe"
                   value={values.name}
-                  onChange={e => setValues({ ...values, name: e.target.value })}
-                  onFocus={() => setFocused("name")}
-                  onBlur={() => setFocused(null)}
-                  className="w-full px-4 py-3 rounded-xl text-sm bg-white dark:bg-slate-900 border text-[#00174B] dark:text-white placeholder-slate-400 dark:placeholder-slate-600 outline-none transition-all duration-200"
-                  style={{
-                    borderColor: focused === "name" ? "var(--color-primary, #6366f1)" : "",
-                    boxShadow: focused === "name" ? "0 0 0 3px color-mix(in srgb, var(--color-primary, #6366f1) 15%, transparent)" : "",
-                  }}
+                  onChange={(e) =>
+                    setValues({ ...values, name: e.target.value })
+                  }
+                  className={inputClasses}
                 />
               </div>
+
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-xs font-semibold uppercase tracking-wider text-white/75"
+                >
                   Email
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
+                  required
                   placeholder="john@example.com"
                   value={values.email}
-                  onChange={e => setValues({ ...values, email: e.target.value })}
-                  onFocus={() => setFocused("email")}
-                  onBlur={() => setFocused(null)}
-                  className="w-full px-4 py-3 rounded-xl text-sm bg-white dark:bg-slate-900 border text-black dark:text-white placeholder-slate-400 dark:placeholder-slate-600 outline-none transition-all duration-200"
-                  style={{
-                    borderColor: focused === "email" ? "var(--color-primary, #6366f1)" : "",
-                    boxShadow: focused === "email" ? "0 0 0 3px color-mix(in srgb, var(--color-primary, #6366f1) 15%, transparent)" : "",
-                  }}
+                  onChange={(e) =>
+                    setValues({ ...values, email: e.target.value })
+                  }
+                  className={inputClasses}
                 />
               </div>
             </div>
 
             {/* Subject */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <label
+                htmlFor="contact-subject"
+                className="block text-xs font-semibold uppercase tracking-wider text-white/75"
+              >
                 Subject
               </label>
               <input
+                id="contact-subject"
                 type="text"
                 placeholder="Project Inquiry"
                 value={values.subject}
-                onChange={e => setValues({ ...values, subject: e.target.value })}
-                onFocus={() => setFocused("subject")}
-                onBlur={() => setFocused(null)}
-                className="w-full px-4 py-3 rounded-xl text-sm bg-white dark:bg-slate-900 border text-black dark:text-white placeholder-slate-400 dark:placeholder-slate-600 outline-none transition-all duration-200"
-                style={{
-                  borderColor: focused === "subject" ? "var(--color-primary, #6366f1)" : "",
-                  boxShadow: focused === "subject" ? "0 0 0 3px color-mix(in srgb, var(--color-primary, #6366f1) 15%, transparent)" : "",
-                }}
+                onChange={(e) =>
+                  setValues({ ...values, subject: e.target.value })
+                }
+                className={inputClasses}
               />
             </div>
 
             {/* Message */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <label className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-xs font-semibold uppercase tracking-wider text-white/75"
+                >
                   Message
                 </label>
-                <span className="text-xs text-slate-400 dark:text-slate-600 font-mono">
+                <span className="font-mono text-xs text-white/55">
                   {values.message.length}/500
                 </span>
               </div>
               <textarea
+                id="contact-message"
                 rows={5}
                 maxLength={500}
                 placeholder="Tell me about your project..."
                 value={values.message}
-                onChange={e => setValues({ ...values, message: e.target.value })}
-                onFocus={() => setFocused("message")}
-                onBlur={() => setFocused(null)}
-                className="w-full px-4 py-3 rounded-xl text-sm bg-white dark:bg-slate-900 border text-black dark:text-white placeholder-slate-400 dark:placeholder-slate-600 outline-none transition-all duration-200 resize-none"
-                style={{
-                  borderColor: focused === "message" ? "var(--color-primary, #6366f1)" : "",
-                  boxShadow: focused === "message" ? "0 0 0 3px color-mix(in srgb, var(--color-primary, #6366f1) 15%, transparent)" : "",
-                }}
+                onChange={(e) =>
+                  setValues({ ...values, message: e.target.value })
+                }
+                className={`${inputClasses} resize-none`}
               />
             </div>
 
-            {/* Submit */}
+            {/* Submit Button */}
             <button
               type="submit"
-              className="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 py-3 sm:py-3.5 rounded-xl font-semibold text-sm tracking-wide hover:scale-105 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2"
+              className="liquid-btn-primary flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold tracking-wide"
             >
               {sent ? (
                 <>
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
+                  <HiOutlineCheckCircle className="h-5 w-5 text-emerald-600" />
                   Message Sent!
                 </>
               ) : (
                 <>
                   Send Message
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
+                  <HiOutlinePaperAirplane className="h-4 w-4" />
                 </>
               )}
             </button>
           </form>
-        </div>
+        </GlassCard>
       </div>
     </section>
   );
